@@ -1,0 +1,18 @@
+convert-to-archive edge function, local (1tube on :3199, priprava replaced by a stub that names the ZIP like priprava does: SafeFileStem(archiveName)+".zip").
+Ticket 1c075a77: teacher selected only the worksheet "Krvný systém ABO a dedičnosť viazaná na pohlavie" and got clankonozce.zip (the workspace name).
+
+# before — archiveName sent: clankonozce
+[buffered] HTTP 200
+  Content-Disposition: attachment; filename="clankonozce.zip"
+[stream] HTTP 200
+  Content-Disposition: null
+  archive event fileName: clankonozce.zip
+
+# after — archiveName sent: Krvný systém ABO a dedičnosť viazaná na pohlavie
+[buffered] HTTP 200
+  Content-Disposition: attachment; filename="Krvny system ABO a dedicnost viazana na pohlavie.zip"; filename*=UTF-8''Krvn%C3%BD%20syst%C3%A9m%20ABO%20a%20dedi%C4%8Dnos%C5%A5%20viazan%C3%A1%20na%20pohlavie.zip
+[stream] HTTP 200
+  Content-Disposition: null
+  archive event fileName: Krvný systém ABO a dedičnosť viazaná na pohlavie.zip
+
+Browser side (src/lib/exportTransport.ts archiveFileNameFromHeaders) parses the after header to: Krvný systém ABO a dedičnosť viazaná na pohlavie.zip
